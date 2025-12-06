@@ -762,7 +762,8 @@ void CCharacter::FireWeapon()
 		SKZLaserParams LaserParams;
 		LaserParams.m_IsRecoverJump = m_HasRecoverJumpLaser || g_Config.m_SvKaizoLaserRecoverJump;
 
-		new CLaser(GameWorld(), m_Pos, Direction, LaserReach, m_pPlayer->GetCid(), WEAPON_LASER, &LaserParams);
+		int Weapon = m_FreezeRifle ? WEAPON_LASER+125 : WEAPON_LASER; // Pointer31 freeze rifle
+		new CLaser(GameWorld(), m_Pos, Direction, LaserReach, m_pPlayer->GetCid(), Weapon, &LaserParams);
 		GameServer()->CreateSound(m_Pos, SOUND_LASER_FIRE, TeamMask()); // NOLINT(clang-analyzer-unix.Malloc)
 	}
 	break;
@@ -2864,6 +2865,7 @@ void CCharacter::DDRaceInit()
 	}
 	m_Core.m_Jumps = 2;
 	m_FreezeHammer = false;
+	m_FreezeRifle = false;
 
 	int Team = Teams()->m_Core.Team(m_Core.m_Id);
 

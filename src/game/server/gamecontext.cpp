@@ -4008,6 +4008,8 @@ void CGameContext::RegisterDDRaceCommands()
 	
 	Console()->Register("freezehammer", "v[id]", CFGFLAG_SERVER | CMDFLAG_TEST, ConFreezeHammer, this, "Gives a player Freeze Hammer");
 	Console()->Register("unfreezehammer", "v[id]", CFGFLAG_SERVER | CMDFLAG_TEST, ConUnFreezeHammer, this, "Removes Freeze Hammer from a player");
+	Console()->Register("freezerifle", "v[id]", CFGFLAG_SERVER | CMDFLAG_TEST, ConFreezeRifle, this, "Gives a player Freeze Rifle");
+	Console()->Register("unfreezerifle", "v[id]", CFGFLAG_SERVER | CMDFLAG_TEST, ConUnFreezeRifle, this, "Removes Freeze Rifle from a player");
 
 	Console()->Chain("sv_practice_by_default", ConchainPracticeByDefaultUpdate, this);
 }

@@ -188,6 +188,9 @@ private:
 	bool m_SetSavePos[NUM_RESCUEMODES];
 	CSaveTee m_RescueTee[NUM_RESCUEMODES];
 
+	// Pointer31's addition
+	bool m_VisuallyWeaponless;
+
 public:
 	CGameTeams *Teams() { return m_pTeams; }
 	void SetTeams(CGameTeams *pTeams);
@@ -274,6 +277,9 @@ public:
 
 	CSaveTee &GetLastRescueTeeRef(int Mode = RESCUEMODE_AUTO) { return m_RescueTee[Mode]; }
 	CTuningParams *GetTuning(int Zone) { return Zone ? &TuningList()[Zone] : Tuning(); }
+
+	// Pointer31
+	void SetVisuallyWeaponless(bool weaponless) { m_VisuallyWeaponless = weaponless; }
 
 	//+KZ
 	CCharacterCore &GetCoreKZ() { return m_Core; }

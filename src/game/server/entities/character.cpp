@@ -57,6 +57,7 @@ CCharacter::CCharacter(CGameWorld *pWorld, CNetObj_PlayerInput LastInput) :
 		CurrentTimeCp = 0.0f;
 	}
 
+	m_VisuallyWeaponless = false;
 	for(int i = 0; i < 7; i++)
 	{
 		m_aCrown[i] = Server()->SnapNewId();
@@ -447,6 +448,9 @@ void CCharacter::DoWeaponSwitch()
 
 	// switch Weapon
 	SetWeapon(m_QueuedWeapon);
+
+	// Pointer31; set it to false
+	m_VisuallyWeaponless = false;
 }
 
 void CCharacter::HandleWeaponSwitch()
@@ -1397,6 +1401,8 @@ void CCharacter::SnapCharacter(int SnappingClient, int Id)
 			pCharacter->m_Weapon = m_aCustomWeapons[m_KaizoNetworkChar.m_RealCurrentWeapon].m_Snap;
 		else
 			pCharacter->m_Weapon = Weapon;
+		if (m_VisuallyWeaponless && SnappingClientVersion > 18082)
+			pCharacter->m_Weapon = -1;
 		pCharacter->m_AmmoCount = AmmoCount;
 		pCharacter->m_Health = Health;
 		pCharacter->m_Armor = Armor;

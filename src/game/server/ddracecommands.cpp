@@ -542,7 +542,7 @@ void CGameContext::ConRedirectPlayer(IConsole::IResult *pResult, void *pUserData
 	int Target = pResult->GetVictim();
 	int Port = pResult->GetInteger(1);
 
-	pSelf->m_pServer->RedirectClient(Target, Port, true);
+	pSelf->m_pServer->RedirectClient(Target, Port);
 }
 
 void CGameContext::ConUninvite(IConsole::IResult *pResult, void *pUserData)

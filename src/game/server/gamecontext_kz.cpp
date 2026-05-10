@@ -636,6 +636,7 @@ void CGameContext::IdentifyClientName(int ClientId, char *pName, int StrSize)
 		bool FeX = Server()->IsFexClient(ClientId);
 		bool Rushie = Server()->IsRushieClient(ClientId);
 		bool SClient = Server()->IsSClientClient(ClientId);
+		bool AxisClient = Server()->IsAxisClient(ClientId);
 
 		
 		if(Kaizo)
@@ -689,6 +690,10 @@ void CGameContext::IdentifyClientName(int ClientId, char *pName, int StrSize)
 		else if(SClient)
 		{
 			str_copy(aName, "S-Client (0.6)", StrSize);
+		}
+		else if(AxisClient)
+		{
+			str_copy(aName, "Axis Client (0.6)", StrSize);
 		}
 		else if(KaizoNetwork)
 		{

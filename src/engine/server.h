@@ -313,6 +313,7 @@ public:
 	virtual bool IsFexClient(int ClientId) { return false; } // identify FeX clients
 	virtual bool IsRushieClient(int ClientId) { return false; } // identify Rushie clients
 	virtual bool IsSClientClient(int ClientId) { return false; } // identify SClient clients
+	virtual bool IsAxisClient(int ClientId) { return false; } // identify Axis clients
 
 };
 

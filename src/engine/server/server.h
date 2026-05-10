@@ -105,6 +105,7 @@ class CServer : public IServer
 	virtual bool IsFexClient(int ClientId) override { return m_aClients[ClientId].m_IsFexClient; }
 	virtual bool IsRushieClient(int ClientId) override { return m_aClients[ClientId].m_IsRushieClient; }
 	virtual bool IsSClientClient(int ClientId) override { return m_aClients[ClientId].m_IsSClientClient; }
+	virtual bool IsAxisClient(int ClientId) override { return m_aClients[ClientId].m_IsAxisClient; }
 
 public:
 	class IGameServer *GameServer() { return m_pGameServer; }
@@ -210,6 +211,7 @@ public:
 		bool m_IsFexClient; // to identify FeX clients
 		bool m_IsRushieClient; // to identify Rushie clients
 		bool m_IsSClientClient; // to identify SClient clients
+		bool m_IsAxisClient; // to identify Axis clients
 
 		const IConsole::ICommandInfo *m_pRconCmdToSend;
 		enum

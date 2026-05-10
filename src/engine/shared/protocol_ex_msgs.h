@@ -66,3 +66,4 @@ UUID(NETMSG_IAM_AIODOB, "i-am-aiodob@qxdFox.github.io") // Aiodob Client
 UUID(NETMSG_IAM_FEX, "i-am-fex@faffa81.github.io") // FeX Client
 UUID(NETMSG_IAMRUSHIE, "i-am-rushie@1voix1.github.io") // RClient
 UUID(NETMSG_IAM_SCLIENT, "i-am-sclient@sclient.site") // S-Client
+UUID(NETMSG_IAMAXIS, "i-am-axis@Ametic.github.io") // Axis Client

@@ -612,6 +612,7 @@ int CServer::Init()
 		Client.m_IsFexClient = false;
 		Client.m_IsRushieClient = false;
 		Client.m_IsSClientClient = false;
+		Client.m_IsAxisClient = false;
 	}
 
 	m_CurrentGameTick = MIN_TICK;
@@ -1169,6 +1170,7 @@ int CServer::NewClientNoAuthCallback(int ClientId, void *pUser)
 	pThis->m_aClients[ClientId].m_IsFexClient = false;
 	pThis->m_aClients[ClientId].m_IsRushieClient = false;
 	pThis->m_aClients[ClientId].m_IsSClientClient = false;
+	pThis->m_aClients[ClientId].m_IsAxisClient = false;
 
 	pThis->m_aClients[ClientId].m_DnsblState = EDnsblState::NONE;
 
@@ -1220,6 +1222,7 @@ int CServer::NewClientCallback(int ClientId, void *pUser, bool Sixup)
 	pThis->m_aClients[ClientId].m_IsFexClient = false;
 	pThis->m_aClients[ClientId].m_IsRushieClient = false;
 	pThis->m_aClients[ClientId].m_IsSClientClient = false;
+	pThis->m_aClients[ClientId].m_IsAxisClient = false;
 
 	pThis->m_aClients[ClientId].m_State = CClient::STATE_PREAUTH;
 	pThis->m_aClients[ClientId].m_DnsblState = EDnsblState::NONE;
@@ -1837,6 +1840,10 @@ void CServer::ProcessClientPacket(CNetChunk *pPacket)
 		else if(Msg == NETMSG_IAM_SCLIENT)
 		{
 			m_aClients[ClientId].m_IsSClientClient = true;
+		}
+		else if(Msg == NETMSG_IAMAXIS)
+		{
+			m_aClients[ClientId].m_IsAxisClient = true;
 		}
 		else if(Msg == NETMSG_INFO)
 		{
@@ -4667,6 +4674,7 @@ bool CServer::SetTimedOut(int ClientId, int OrigId)
 	m_aClients[ClientId].m_IsFexClient = m_aClients[OrigId].m_IsFexClient;
 	m_aClients[ClientId].m_IsRushieClient = m_aClients[OrigId].m_IsRushieClient;
 	m_aClients[ClientId].m_IsSClientClient = m_aClients[OrigId].m_IsSClientClient;
+	m_aClients[ClientId].m_IsAxisClient = m_aClients[OrigId].m_IsAxisClient;
 	return true;
 }
 
